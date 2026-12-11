@@ -27,6 +27,7 @@ jobs:
         run: echo ${{steps.step_1.outputs.message}}
 
   greet:
-    needs: ["test_steps"]
+    needs: ["fio_steps", "test_steps"]
     steps:
       - run: echo ${{needs.test_steps.outputs.my_message}}
+      - run: echo ${{needs.fio_steps.outputs.name}}
