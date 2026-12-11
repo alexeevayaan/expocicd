@@ -1,33 +1,33 @@
-name: Hello
+# name: Hello
 
-on:
-  push:
-    branches: ["main"] # Fires on every push to main branch
+# on:
+#   push:
+#     branches: ["main"] # Fires on every push to main branch
 
-jobs:
-  fio_steps:
-    outputs:
-      name: ${{steps.step_1.outputs.name}}
-      age: ${{steps.step_2.outputs.age}}
-    steps:
-      - id: step_1
-        run: set-output name "Ayaan"
-      - id: step_2
-        run: set-output age "31"
-      - id: step_3
-        run: echo "My name is ${{steps.step_1.outputs.name}} and I am ${{steps.step_2.outputs.age}} years old."
+# jobs:
+#   fio_steps:
+#     outputs:
+#       name: ${{steps.step_1.outputs.name}}
+#       age: ${{steps.step_2.outputs.age}}
+#     steps:
+#       - id: step_1
+#         run: set-output name "Ayaan"
+#       - id: step_2
+#         run: set-output age "31"
+#       - id: step_3
+#         run: echo "My name is ${{steps.step_1.outputs.name}} and I am ${{steps.step_2.outputs.age}} years old."
 
-  test_steps:
-    outputs:
-      my_message: ${{steps.step_1.outputs.message}}
-    steps:
-      - id: step_1
-        run: set-output message "Ayaan Hello!"
-      - id: step_2
-        run: echo ${{steps.step_1.outputs.message}}
+#   test_steps:
+#     outputs:
+#       my_message: ${{steps.step_1.outputs.message}}
+#     steps:
+#       - id: step_1
+#         run: set-output message "Ayaan Hello!"
+#       - id: step_2
+#         run: echo ${{steps.step_1.outputs.message}}
 
-  greet:
-    needs: ["fio_steps", "test_steps"]
-    steps:
-      - run: echo ${{needs.test_steps.outputs.my_message}}
-      - run: echo ${{needs.fio_steps.outputs.name}}
+#   greet:
+#     needs: ["fio_steps", "test_steps"]
+#     steps:
+#       - run: echo ${{needs.test_steps.outputs.my_message}}
+#       - run: echo ${{needs.fio_steps.outputs.name}}
