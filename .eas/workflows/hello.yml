@@ -5,6 +5,13 @@ on:
     branches: ["main"] # Fires on every push to main branch
 
 jobs:
+  test_steps:
+    steps:
+      - id: step_1
+        run: set_output message "Ayaan Hello!"
+      - id: step_2
+        run: echo ${{steps.step_1.outputs.message}}
+
   greet:
     steps:
       - run: echo "Hello, Workflows"
