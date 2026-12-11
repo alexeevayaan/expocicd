@@ -5,8 +5,16 @@ on:
     branches: ["main"]
 
 jobs:
+  run_tests:
+    name: Run unit tests
+    steps:
+      - uses: eas/checkout # Check out the repo
+      - uses: eas/install_node_modules
+      - run: npx jest --ci
+
   fingerprint:
     name: Fingerprint
+    needs: [run_tests]
     type: fingerprint
     environment: development
 
