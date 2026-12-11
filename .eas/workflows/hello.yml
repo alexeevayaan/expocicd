@@ -2,9 +2,9 @@ name: Hello
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"] # Fires on every push to main branch
 
 jobs:
   greet:
     steps:
-      - run: echo "Hello, Workflow!, on push Master branch"
+      - run: echo "Hello, Workflows"
